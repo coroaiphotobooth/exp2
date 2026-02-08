@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>NeonIdentity AI Photobooth</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Rajdhani', 'sans-serif'],
+              mono: ['Share Tech Mono', 'monospace'],
+              cyber: ['Orbitron', 'sans-serif'],
+            },
+            borderRadius: {
+              '4xl': '2.5rem',
+              '5xl': '3.5rem',
+            },
+            colors: {
+              // Override CYAN to use CSS Variables for dynamic theming
+              cyan: {
+                50: 'var(--c-50)',
+                100: 'var(--c-100)',
+                200: 'var(--c-200)',
+                300: 'var(--c-300)',
+                400: 'var(--c-400)',
+                500: 'var(--c-500)',
+                600: 'var(--c-600)',
+                700: 'var(--c-700)',
+                800: 'var(--c-800)',
+                900: 'var(--c-900)',
+                950: 'var(--c-950)',
+              },
+              cyber: {
+                black: '#02040a',
+                dark: '#0b101b',
+                primary: 'var(--c-500)', // Map primary to dynamic variable
+                accent: '#8b5cf6', // Violet
+                alert: '#ef4444',
+                glass: 'rgba(255, 255, 255, 0.03)'
+              }
+            },
+            boxShadow: {
+              'soft-glow': '0 0 40px -10px rgba(var(--c-rgb-500), 0.3)',
+              'neon-halo': '0 0 20px rgba(var(--c-rgb-500), 0.5), inset 0 0 20px rgba(var(--c-rgb-500), 0.2)',
+            },
+            animation: {
+              'scan-vertical': 'scanVertical 3s ease-in-out infinite',
+              'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              'spin-slow': 'spin 8s linear infinite',
+              'spin-reverse': 'spin 6s linear infinite reverse',
+              'float': 'float 6s ease-in-out infinite',
+              'slide-in-bottom': 'slideInBottom 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) both',
+              'slide-in-slow': 'slideInBottom 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) both',
+              'slide-out-right-fast': 'slideOutRightFast 0.6s cubic-bezier(0.6, -0.28, 0.735, 0.045) both',
+              'slide-out-down-fast': 'slideOutDownFast 0.5s cubic-bezier(0.6, -0.28, 0.735, 0.045) both',
+              'shutter-open': 'shutterOpen 0.8s cubic-bezier(0.23, 1, 0.32, 1) both',
+              'neon-flicker': 'neonFlicker 4s infinite',
+              'zoom-in-center': 'zoomInCenter 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards',
+              
+              // New Animations for 4-Slide Flow
+              'exit-left-screen': 'exitLeftScreen 0.8s cubic-bezier(0.7, 0, 0.3, 1) forwards',
+              'exit-right-screen': 'exitRightScreen 0.8s cubic-bezier(0.7, 0, 0.3, 1) forwards',
+              'exit-top-screen': 'exitTopScreen 0.8s cubic-bezier(0.7, 0, 0.3, 1) forwards',
+              'exit-bottom-screen': 'exitBottomScreen 0.8s cubic-bezier(0.7, 0, 0.3, 1) forwards',
+              'enter-left-screen': 'enterLeftScreen 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+              'enter-right-screen': 'enterRightScreen 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+              'enter-bottom-screen': 'enterBottomScreen 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+            },
+            keyframes: {
+              scanVertical: {
+                '0%': { transform: 'translateY(-100%)', opacity: '0' },
+                '10%': { opacity: '1' },
+                '90%': { opacity: '1' },
+                '100%': { transform: 'translateY(100%)', opacity: '0' },
+              },
+              float: {
+                '0%, 100%': { transform: 'translateY(0)' },
+                '50%': { transform: 'translateY(-10px)' },
+              },
+              slideInBottom: {
+                '0%': { transform: 'translateY(100px)', opacity: '0' },
+                '100%': { transform: 'translateY(0)', opacity: '1' },
+              },
+              slideOutRightFast: {
+                '0%': { transform: 'translateX(0)', opacity: '1' },
+                '100%': { transform: 'translateX(100%)', opacity: '0' },
+              },
+              slideOutDownFast: {
+                '0%': { transform: 'translateY(0)', opacity: '1' },
+                '100%': { transform: 'translateY(100%)', opacity: '0' },
+              },
+              shutterOpen: {
+                '0%': { transform: 'scaleY(0) scaleX(0.9)', opacity: '0', filter: 'blur(10px)' },
+                '100%': { transform: 'scaleY(1) scaleX(1)', opacity: '1', filter: 'blur(0px)' },
+              },
+              neonFlicker: {
+                '0%, 100%': { textShadow: '0 0 10px rgba(var(--c-rgb-400),0.8), 0 0 20px rgba(var(--c-rgb-400),0.4)', opacity: '1' },
+                '50%': { textShadow: '0 0 15px rgba(var(--c-rgb-400),1), 0 0 30px rgba(var(--c-rgb-400),0.6)', opacity: '0.95' },
+                '52%': { textShadow: 'none', opacity: '0.6' },
+                '54%': { textShadow: '0 0 15px rgba(var(--c-rgb-400),1), 0 0 30px rgba(var(--c-rgb-400),0.6)', opacity: '0.95' },
+              },
+              zoomInCenter: {
+                '0%': { transform: 'scale(0.5)', opacity: '0' },
+                '100%': { transform: 'scale(1)', opacity: '1' }
+              },
+               // New Keyframes
+              exitLeftScreen: {
+                '0%': { transform: 'translateX(0)', opacity: '1' },
+                '100%': { transform: 'translateX(-120%)', opacity: '0' }
+              },
+              exitRightScreen: {
+                '0%': { transform: 'translateX(0)', opacity: '1' },
+                '100%': { transform: 'translateX(120%)', opacity: '0' }
+              },
+              exitTopScreen: {
+                '0%': { transform: 'translateY(0)', opacity: '1' },
+                '100%': { transform: 'translateY(-120%)', opacity: '0' }
+              },
+              exitBottomScreen: {
+                '0%': { transform: 'translateY(0)', opacity: '1' },
+                '100%': { transform: 'translateY(120%)', opacity: '0' }
+              },
+              enterLeftScreen: {
+                '0%': { transform: 'translateX(-120%)', opacity: '0' },
+                '100%': { transform: 'translateX(0)', opacity: '1' }
+              },
+              enterRightScreen: {
+                '0%': { transform: 'translateX(120%)', opacity: '0' },
+                '100%': { transform: 'translateX(0)', opacity: '1' }
+              },
+              enterBottomScreen: {
+                '0%': { transform: 'translateY(120%)', opacity: '0' },
+                '100%': { transform: 'translateY(0)', opacity: '1' }
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      :root {
+        /* Default Cyan Palette */
+        --c-50: #ecfeff;
+        --c-100: #cffafe;
+        --c-200: #a5f3fc;
+        --c-300: #67e8f9;
+        --c-400: #22d3ee;
+        --c-500: #06b6d4;
+        --c-600: #0891b2;
+        --c-700: #0e7490;
+        --c-800: #155e75;
+        --c-900: #164e63;
+        --c-950: #083344;
+        
+        /* RGB values for alpha transparency utilities */
+        --c-rgb-400: 34, 211, 238;
+        --c-rgb-500: 6, 182, 212;
+        /* Dark Shades for backgrounds */
+        --c-rgb-900: 22, 78, 99;
+        --c-rgb-950: 8, 51, 68;
+      }
+
+      body {
+        font-family: 'Rajdhani', sans-serif;
+        background-color: #02040a;
+        color: #e0f2fe;
+        overflow: hidden;
+        overscroll-behavior: none;
+      }
+      
+      /* Glassmorphism Background utilities - DYNAMIC THEME SUPPORT */
+      .glass-panel {
+        /* Use dynamic RGB for the tint (was hardcoded blue previously) */
+        background: rgba(var(--c-rgb-950), 0.6);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+        border: 1px solid rgba(var(--c-rgb-500), 0.2);
+      }
+
+      /* Soft Scrollbar */
+      ::-webkit-scrollbar { width: 6px; }
+      ::-webkit-scrollbar-track { background: transparent; }
+      ::-webkit-scrollbar-thumb { background: rgba(var(--c-rgb-500), 0.3); border-radius: 10px; }
+      ::-webkit-scrollbar-thumb:hover { background: rgba(var(--c-rgb-500), 0.6); }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.38.0",
+    "qrcode": "https://esm.sh/qrcode@^1.5.4"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
